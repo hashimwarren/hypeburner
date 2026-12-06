@@ -178,4 +178,4 @@ yarn artifacts:cms
 
 Build hooks:
 
-- `yarn build` runs `guard:runtime-cms`, Next build, then postbuild generation (`rss` + CMS artifacts).
+- `yarn build` runs `guard:runtime-cms` and Next build. With `EXPORT` set, postbuild also generates RSS and CMS artifacts.

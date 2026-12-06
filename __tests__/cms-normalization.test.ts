@@ -1,6 +1,6 @@
 /** @jest-environment node */
 import { getPayload } from 'payload'
-import { getAllPosts, getPostBySlug } from '../lib/cms'
+import { getAllPosts, getHomePosts, getPostBySlug } from '../lib/cms'
 
 const mockPayload = {
   find: jest.fn(),
@@ -169,5 +169,50 @@ describe('reading time through public CMS normalization paths', () => {
     expect(await getPostBySlug(post.slug)).toBeNull()
     mockPayload.find.mockResolvedValueOnce({ docs: [] })
     expect(await getPostBySlug('missing')).toBeNull()
+  })
+})
+
+describe('home posts', () => {
+  it('requests six published posts with deterministic newest-first ordering and card fields', async () => {
+    mockPayload.find.mockResolvedValueOnce({
+      docs: [
+        {
+          ...post,
+          slug: 'older',
+          tags: ['News'],
+          authors: [{ id: 'a', slug: 'author', name: 'Author' }],
+        },
+        { ...post, slug: 'newer', publishedAt: '2026-06-01T12:00:00.000Z' },
+        { ...post, slug: 'draft', status: 'draft' },
+      ],
+    })
+    const result = await getHomePosts()
+    expect(mockPayload.find).toHaveBeenCalledWith({
+      collection: 'posts',
+      draft: false,
+      overrideAccess: true,
+      where: { status: { equals: 'published' } },
+      depth: 1,
+      limit: 6,
+      sort: ['-publishedAt', '-id'],
+      select: {
+        slug: true,
+        title: true,
+        summary: true,
+        tags: true,
+        authors: true,
+        status: true,
+        publishedAt: true,
+        createdAt: true,
+      },
+    })
+    expect(result.map(({ slug }) => slug)).toEqual(['newer', 'older'])
+    expect(result[1]).toMatchObject({
+      slug: 'older',
+      title: post.title,
+      tags: ['News'],
+      authors: [{ id: 'a', slug: 'author', name: 'Author' }],
+      draft: false,
+    })
   })
 })
