@@ -152,9 +152,42 @@ export const getAllPosts = cache(async (): Promise<CmsPost[]> => {
   }
 })
 
-export async function getHomePosts(limit = 5): Promise<CmsPost[]> {
-  const posts = await getAllPosts()
-  return posts.slice(0, limit)
+export async function getHomePosts(): Promise<CmsPost[]> {
+  if (!env.hasCmsEnv) return []
+
+  try {
+    const payload = await getPayloadClient()
+    const result = await payload.find({
+      collection: env.PAYLOAD_POSTS_COLLECTION,
+      draft: includeDrafts,
+      overrideAccess: true,
+      where: includeDrafts ? undefined : { status: { equals: 'published' } },
+      depth: 1,
+      limit: 6,
+      sort: ['-publishedAt', '-id'],
+      select: {
+        slug: true,
+        title: true,
+        summary: true,
+        tags: true,
+        authors: true,
+        status: true,
+        publishedAt: true,
+        createdAt: true,
+      },
+    })
+    return (result?.docs || [])
+      .map((doc: unknown) => normalizePost(doc as Record<string, unknown>))
+      .filter((post) => includeDrafts || !post.draft)
+      .sort(byMostRecent)
+  } catch (error) {
+    withCmsErrorContext(
+      '[cms] failed to load home posts',
+      'getHomePosts',
+      error,
+      env.PAYLOAD_POSTS_COLLECTION
+    )
+  }
 }
 
 export async function getPublishedPostsByTag(tagSlug: string): Promise<CmsPost[]> {
@@ -168,8 +201,37 @@ export async function getPublishedPostsByTag(tagSlug: string): Promise<CmsPost[]
   )
 }
 
+// Used for prerender paths and article navigation; never load article bodies or authors here.
+export const getPostIndex = cache(async (): Promise<CmsPost[]> => {
+  if (!env.hasCmsEnv) return []
+  try {
+    const payload = await getPayloadClient()
+    const result = await payload.find({
+      collection: env.PAYLOAD_POSTS_COLLECTION,
+      draft: includeDrafts,
+      overrideAccess: true,
+      where: includeDrafts ? undefined : { status: { equals: 'published' } },
+      depth: 0,
+      limit: queryLimit,
+      sort: '-publishedAt',
+      select: { slug: true, title: true, status: true, publishedAt: true, createdAt: true },
+    })
+    return (result?.docs || [])
+      .map((doc: unknown) => normalizePost(doc as Record<string, unknown>))
+      .filter((post) => includeDrafts || !post.draft)
+      .sort(byMostRecent)
+  } catch (error) {
+    withCmsErrorContext(
+      '[cms] failed to load post index',
+      'getPostIndex',
+      error,
+      env.PAYLOAD_POSTS_COLLECTION
+    )
+  }
+})
+
 export const getAllPostSlugs = cache(async (): Promise<string[]> => {
-  const posts = await getAllPosts()
+  const posts = await getPostIndex()
   return posts.map((post) => post.slug)
 })
 

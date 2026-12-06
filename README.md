@@ -178,4 +178,31 @@ yarn artifacts:cms
 
 Build hooks:
 
-- `yarn build` runs `guard:runtime-cms`, Next build, then postbuild generation (`rss` + CMS artifacts).
+- `yarn build` runs `guard:runtime-cms` and Next build. With `EXPORT` set, postbuild also generates RSS and CMS artifacts.
+
+## Hosted editorial rendering and freshness
+
+The normal hosted Next.js build prerenders the home page, blog and tag indexes,
+article paths returned by `generateStaticParams`, and their pagination. Article
+paths not known at build time can be generated on first request. These public
+pages use a one-hour ISR interval. `/about` is static; sitemap, RSS, tag feeds,
+and `/search.json` are generated route responses with one-hour revalidation.
+Search still obtains its documents from the CMS; it is not a frozen build file.
+The Payload admin and API, checkout, and interactive API endpoints remain live.
+The `EXPORT` mode is separate: it configures a static export and postbuild
+RSS/search artifacts. It does not provide hosted ISR or live server endpoints;
+compatibility of the full application with static export was not verified here.
+
+The CMS post hooks attempt to invalidate affected routes during Payload writes.
+They are best effort, not a guaranteed post-commit signal: writes outside a Next
+request, transaction timing, author edits, or disabled hooks can bypass them.
+The one-hour ISR interval is the fallback for published, edited, renamed,
+unpublished, deleted posts and author changes. It is not an instant purge or a
+hard wall-clock guarantee: after the interval, the next request can receive a
+stale response while regeneration runs; failures or downstream caches can
+extend staleness. In particular, previously published content may remain
+visible during that window after unpublishing. Do not rely on this mechanism
+for urgent removal. Public hosted builds exclude drafts; local development
+retains the existing draft behavior. The existing `PAYLOAD_QUERY_LIMIT` bounds
+collection enumeration; posts beyond that limit are not included in indexes or
+article static parameters.
