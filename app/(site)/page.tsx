@@ -5,6 +5,6 @@ export const dynamic = 'force-static'
 export const revalidate = 3600
 
 export default async function Page() {
-  const [posts, defaultAuthor] = await Promise.all([getHomePosts(1000), getDefaultAuthor()])
+  const [posts, defaultAuthor] = await Promise.all([getHomePosts(), getDefaultAuthor()])
   return <Main posts={posts} defaultAuthor={defaultAuthor} />
 }

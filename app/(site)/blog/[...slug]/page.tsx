@@ -9,7 +9,7 @@ import type { ComponentProps } from 'react'
 import siteMetadata from '@/data/siteMetadata'
 import { notFound } from 'next/navigation'
 import { RichText } from '@payloadcms/richtext-lexical/react'
-import { getAllPostSlugs, getAllPosts, getPostBySlug } from 'lib/cms'
+import { getAllPostSlugs, getPostIndex, getPostBySlug } from 'lib/cms'
 import type { SiteAuthor } from 'src/payload/types'
 
 const defaultLayout = 'PostLayout'
@@ -31,6 +31,7 @@ function getAuthorDetails(authors: SiteAuthor[]): SiteAuthor[] {
 }
 
 export const dynamic = 'force-static'
+export const revalidate = 3600
 
 export async function generateMetadata(props: {
   params: Promise<{ slug: string[] }>
@@ -81,13 +82,12 @@ export const generateStaticParams = async () => {
 export default async function Page(props: { params: Promise<{ slug: string[] }> }) {
   const params = await props.params
   const slug = decodeURI(params.slug.join('/'))
-  const posts = await getAllPosts()
+  const [posts, post] = await Promise.all([getPostIndex(), getPostBySlug(slug)])
   const postIndex = posts.findIndex((entry) => entry.slug === slug)
-  if (postIndex === -1) return notFound()
+  if (!post || postIndex === -1) return notFound()
 
   const prev = posts[postIndex + 1]
   const next = posts[postIndex - 1]
-  const post = posts[postIndex]
   const authorDetails = getAuthorDetails(post.authors || [])
 
   const jsonLd = {
