@@ -79,15 +79,12 @@ body > section:has(.hb-home) {width:min(1120px,88%);max-width:none;padding:0;mar
 @media(max-width:740px){.hb-story h3 span {transform:scale(.8)}}
 
 @media (width < 40rem) {
-  html:has(.hb-head) {scroll-padding-top:80px}
-  .hb-head {
-    position:sticky;
-    top:0;
-    z-index:40;
-    background:var(--paper);
-    box-shadow:0 -1px 0 0 var(--paper);
-  }
   .hb-head nav {gap:0}
   .hb-head nav button {min-width:44px;min-height:44px}
   .hb-head nav button svg {margin-inline:auto;width:21px;height:21px}
+  /* Allow the menu to remain fully reachable as the article controls appear. */
+  .hb-head:has(~ main [data-article-scroll-controls]) {
+    height:auto;
+    padding:56px 0 24px;
+  }
 }
