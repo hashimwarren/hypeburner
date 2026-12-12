@@ -143,10 +143,14 @@ export default function NewsletterForm({
           type="email"
           autoComplete="email"
           value={email}
-          onChange={(event) => setEmail(event.target.value)}
+          onChange={(event) => {
+            setEmail(event.target.value)
+            setState('idle')
+          }}
           placeholder="you@example.com"
           disabled={state === 'submitting'}
-          aria-invalid={state === 'error'}
+          aria-invalid={state === 'error' && !isValidEmail(email.trim())}
+          aria-describedby={state !== 'idle' ? `${inputId}-status` : undefined}
           className={inputClassName}
         />
         <Button
@@ -162,6 +166,8 @@ export default function NewsletterForm({
 
       {state !== 'idle' && (
         <p
+          id={`${inputId}-status`}
+          role={state === 'error' ? 'alert' : 'status'}
           className={cn(
             'mt-3 text-sm',
             state === 'success'

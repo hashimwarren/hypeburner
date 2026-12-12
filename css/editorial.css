@@ -5,14 +5,14 @@ body:has(.hb-head) {
 .dark body:has(.hb-head) {
   --paper:#191916; --ink:#faf9f4; --muted:#cacac1; --line:#494945; --hot:#ff724b;
 }
-body > section:has(.hb-head) {width:min(1120px,88%);max-width:none;padding:0;margin:auto}
+body > section:has(.hb-home) {width:min(1120px,88%);max-width:none;padding:0;margin:auto}
 .hb-head,.hb-home {font-family:Arial,Helvetica,sans-serif}
 .hb-head,.hb-head nav,.hb-brand,.hb-bar,.hb-bar h2 {display:flex;align-items:center}
 .hb-head,.hb-bar {justify-content:space-between}
 .hb-head {height:92px;border-bottom:1px solid var(--ink)}
 .hb-brand {gap:10px;font-size:32px;font-weight:800;letter-spacing:-1.8px}
 .hb-head nav {gap:30px;font-size:16px;font-weight:500}
-.hb-head nav button {display:flex;align-items:center;cursor:pointer}
+.hb-head nav button {cursor:pointer}
 .hb-head nav button svg {width:21px;height:21px;color:var(--ink)}
 .hb-head nav>a:hover,.hb-home a:hover,.hb-head nav button:hover svg {color:var(--hot)}
 .hb-hero {display:grid;grid-template-columns:60% 40%;align-items:center;padding:52px 0 54px}
@@ -27,6 +27,7 @@ body > section:has(.hb-head) {width:min(1120px,88%);max-width:none;padding:0;mar
 .hb-form input,.hb-form button {font:16px Arial,sans-serif;height:52px;border-radius:6px;box-shadow:none}
 .hb-form input {border:1px solid #999991;background:var(--paper);padding:0 16px;width:100%;min-width:0;color:var(--ink)}
 .hb-form button {background:var(--hot);color:#17150e;font-weight:600;cursor:pointer;padding:0 23px;white-space:nowrap}
+.hb-form input:focus-visible {outline:2px solid var(--ink);outline-offset:2px}
 .hb-form button:hover {background:var(--ink);color:var(--paper)}
 .hb-bar {border-top:2px solid var(--ink);padding:19px 0;border-bottom:1px solid var(--line)}
 .hb-bar h2,.hb-story time,.hb-tags a,.hb-bar a {font:14px/1.4 'Courier New',monospace}
@@ -49,7 +50,7 @@ body > section:has(.hb-head) {width:min(1120px,88%);max-width:none;padding:0;mar
   .hb-story {grid-template-columns:21% 1fr}
 }
 @media(max-width:740px){
-  body > section:has(.hb-head){width:90%}
+  body > section:has(.hb-home){width:90%}
   .hb-head {height:72px}
   .hb-brand {font-size:23px;gap:5px;letter-spacing:-1.3px}
   .hb-brand svg {width:21px;height:28px}

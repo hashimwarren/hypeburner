@@ -1,3 +1,5 @@
+import headerNavLinks from '@/data/headerNavLinks'
+import MobileNav from './MobileNav'
 import Link from './Link'
 import ThemeSwitch from './ThemeSwitch'
 import SearchButton from './SearchButton'
@@ -12,10 +14,14 @@ export default function Header() {
         </svg>Hypeburner
       </Link>
       <nav aria-label="Main navigation">
-        <Link href="/blog">Archive</Link>
-        <Link href="/about">About</Link>
+        {headerNavLinks.filter((link) => link.href !== '/').map((link) => (
+          <Link key={link.href} href={link.href} className="hidden sm:block">
+            {link.title}
+          </Link>
+        ))}
         <SearchButton />
         <ThemeSwitch />
+        <MobileNav />
       </nav>
     </header>
   )

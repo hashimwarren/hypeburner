@@ -23,7 +23,7 @@ export default function Home({ posts, defaultAuthor }: HomeProps) {
           <p>Weekly product launches and strategy breakdowns<br className="hb-break" /> from <Link href="/about">{defaultAuthor?.name || siteMetadata.author}</Link>.</p>
           {siteMetadata.newsletter?.provider && (
             <NewsletterForm inputId="home-newsletter-email-top" className="hb-form"
-              title={null} description={null} buttonLabel="Subscribe →" />
+              title={null} description={null} />
           )}
         </div>
         <Image src="/static/images/burner.webp" width={960} height={768} priority unoptimized alt="" />
@@ -46,7 +46,7 @@ export default function Home({ posts, defaultAuthor }: HomeProps) {
         ))}
       </section>
       {siteMetadata.newsletter?.provider && (
-        <NewsletterForm className="hb-form hb-bottom" inputId="home-newsletter-email-bottom" buttonLabel="Subscribe →" />
+        <NewsletterForm className="hb-form hb-bottom" inputId="home-newsletter-email-bottom" />
       )}
     </div>
   )
