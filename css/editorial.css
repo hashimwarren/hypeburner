@@ -77,3 +77,17 @@ body > section:has(.hb-home) {width:min(1120px,88%);max-width:none;padding:0;mar
 .hb-story h3 span {width:18px;height:18px;border-top:2px solid;border-right:2px solid;margin-top:9px}
 .hb-story h3 span:after {content:'';position:absolute;right:-1px;top:-1px;height:2px;width:24px;background:currentColor;transform-origin:right center;transform:rotate(-45deg)}
 @media(max-width:740px){.hb-story h3 span {transform:scale(.8)}}
+
+@media (width < 40rem) {
+  html:has(.hb-head) {scroll-padding-top:80px}
+  .hb-head {
+    position:sticky;
+    top:0;
+    z-index:40;
+    background:var(--paper);
+    box-shadow:0 -1px 0 0 var(--paper);
+  }
+  .hb-head nav {gap:0}
+  .hb-head nav button {min-width:44px;min-height:44px}
+  .hb-head nav button svg {margin-inline:auto;width:21px;height:21px}
+}
