@@ -22,7 +22,7 @@ export default function Home({ posts, defaultAuthor }: HomeProps) {
           <h1>The business of<br />developer tools<span>.</span></h1>
           <p>Weekly product launches and strategy breakdowns<br className="hb-break" /> from <Link href="/about">{defaultAuthor?.name || siteMetadata.author}</Link>.</p>
           {siteMetadata.newsletter?.provider && (
-            <NewsletterForm inputId="home-newsletter-email-top" className="hb-form"
+            <NewsletterForm inputId="home-newsletter-email-top"
               title={null} description={null} />
           )}
         </div>
@@ -46,7 +46,7 @@ export default function Home({ posts, defaultAuthor }: HomeProps) {
         ))}
       </section>
       {siteMetadata.newsletter?.provider && (
-        <NewsletterForm className="hb-form hb-bottom" inputId="home-newsletter-email-bottom" />
+        <NewsletterForm className="hb-bottom" inputId="home-newsletter-email-bottom" />
       )}
     </div>
   )

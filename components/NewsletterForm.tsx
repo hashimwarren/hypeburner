@@ -106,7 +106,7 @@ export default function NewsletterForm({
 
   return (
     <div
-      className={cn('w-full rounded-xl border p-6', compact ? 'max-w-lg' : 'max-w-2xl', className)}
+      className={cn('hb-form w-full', compact ? 'max-w-lg' : 'max-w-2xl', className)}
     >
       {(resolvedTitle || resolvedDescription) && (
         <div className={cn('space-y-1', headerClassName)}>

@@ -126,7 +126,7 @@ export default function ServicesPage() {
                   {engagements.map((engagement) => (
                     <div
                       key={engagement.team}
-                      className="grid gap-4 bg-white p-5 sm:grid-cols-3 dark:bg-gray-950"
+                      className="grid gap-4 bg-transparent p-5 sm:grid-cols-3 "
                     >
                       <h3 className="font-semibold text-gray-900 dark:text-gray-100">
                         {engagement.team}
@@ -188,7 +188,7 @@ export default function ServicesPage() {
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-200 bg-white dark:divide-gray-800 dark:bg-gray-950">
+                  <tbody className="divide-y divide-gray-200 bg-transparent dark:divide-gray-800">
                     {comparison.map(([need, agency, inHouse, fractional]) => (
                       <tr key={need}>
                         <th
@@ -219,7 +219,7 @@ export default function ServicesPage() {
             </section>
           </main>
 
-          <aside className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm lg:sticky lg:top-24 dark:border-gray-800 dark:bg-gray-950">
+          <aside className="hb-inquiry lg:sticky lg:top-24">
             <div className="mb-6 space-y-2">
               <h2 className="text-xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
                 Talk About Services

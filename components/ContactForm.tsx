@@ -105,7 +105,7 @@ export default function ContactForm() {
 
   return (
     <div className="max-w-2xl">
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form onSubmit={handleSubmit} className="hb-contact space-y-6">
         <div className="space-y-2">
           <label
             htmlFor="name"
