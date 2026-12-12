@@ -1,53 +1,28 @@
-import siteMetadata from '@/data/siteMetadata'
 import headerNavLinks from '@/data/headerNavLinks'
-import Logo from '@/data/logo.svg'
-import Link from './Link'
 import MobileNav from './MobileNav'
+import Link from './Link'
 import ThemeSwitch from './ThemeSwitch'
 import SearchButton from './SearchButton'
 
-const Header = () => {
-  let headerClass = 'flex items-center w-full bg-white dark:bg-gray-950 justify-between py-10'
-  if (siteMetadata.stickyNav) {
-    headerClass += ' sticky top-0 z-50'
-  }
-
+export default function Header() {
   return (
-    <header className={headerClass}>
-      <Link href="/" aria-label={siteMetadata.headerTitle}>
-        <div className="flex items-center justify-between">
-          <div className="mr-3">
-            <Logo />
-          </div>
-          {typeof siteMetadata.headerTitle === 'string' ? (
-            <div className="hidden h-6 text-2xl font-semibold sm:block">
-              {siteMetadata.headerTitle}
-            </div>
-          ) : (
-            siteMetadata.headerTitle
-          )}
-        </div>
+    <header className="hb-head">
+      <Link href="/" className="hb-brand">
+        <svg aria-hidden="true" viewBox="0 0 18 22" width="32" height="39" fill="#ff451b">
+          <path d="M7 0h3v2h2v3h2v5h2V7h1v4h1v6h-2v3h-3v2H5v-2H2v-3H0v-6h2V8h2V5h1v5h2V7h2V3H7Z"/>
+          <path fill="var(--paper)" d="M6 22v-2H5v-4h2v-2h2v-3h1v4h2v2h1v3h-2v2Z"/>
+        </svg>Hypeburner
       </Link>
-      <div className="flex items-center space-x-4 leading-5 sm:-mr-6 sm:space-x-6">
-        <div className="no-scrollbar hidden max-w-40 items-center gap-x-4 overflow-x-auto sm:flex md:max-w-72 lg:max-w-96">
-          {headerNavLinks
-            .filter((link) => link.href !== '/')
-            .map((link) => (
-              <Link
-                key={link.title}
-                href={link.href}
-                className="hover:text-primary-500 dark:hover:text-primary-400 m-1 font-medium text-gray-900 dark:text-gray-100"
-              >
-                {link.title}
-              </Link>
-            ))}
-        </div>
+      <nav aria-label="Main navigation">
+        {headerNavLinks.filter((link) => link.href !== '/').map((link) => (
+          <Link key={link.href} href={link.href} className="hidden sm:block">
+            {link.title}
+          </Link>
+        ))}
         <SearchButton />
         <ThemeSwitch />
         <MobileNav />
-      </div>
+      </nav>
     </header>
   )
 }
-
-export default Header

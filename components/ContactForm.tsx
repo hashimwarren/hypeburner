@@ -53,6 +53,7 @@ export default function ContactForm() {
   }
 
   const handleInputChange = (field: keyof FormData, value: string) => {
+    setSubmitStatus('idle')
     setFormData((prev) => ({ ...prev, [field]: value }))
     // Clear error when user starts typing
     if (errors[field]) {
@@ -104,7 +105,7 @@ export default function ContactForm() {
 
   return (
     <div className="max-w-2xl">
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form onSubmit={handleSubmit} className="hb-contact space-y-6">
         <div className="space-y-2">
           <label
             htmlFor="name"
@@ -114,6 +115,8 @@ export default function ContactForm() {
           </label>
           <Input
             id="name"
+            aria-invalid={Boolean(errors.name)}
+            aria-describedby={errors.name ? 'name-error' : undefined}
             type="text"
             value={formData.name}
             onChange={(e) => handleInputChange('name', e.target.value)}
@@ -121,7 +124,7 @@ export default function ContactForm() {
             placeholder="Your full name"
             disabled={isSubmitting}
           />
-          {errors.name && <p className="text-sm text-red-600 dark:text-red-400">{errors.name}</p>}
+          {errors.name && <p id="name-error" role="alert" className="text-sm text-red-600 dark:text-red-400">{errors.name}</p>}
         </div>
 
         <div className="space-y-2">
@@ -133,6 +136,8 @@ export default function ContactForm() {
           </label>
           <Input
             id="email"
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? 'email-error' : undefined}
             type="email"
             value={formData.email}
             onChange={(e) => handleInputChange('email', e.target.value)}
@@ -140,7 +145,7 @@ export default function ContactForm() {
             placeholder="your.email@example.com"
             disabled={isSubmitting}
           />
-          {errors.email && <p className="text-sm text-red-600 dark:text-red-400">{errors.email}</p>}
+          {errors.email && <p id="email-error" role="alert" className="text-sm text-red-600 dark:text-red-400">{errors.email}</p>}
         </div>
 
         <div className="space-y-2">
@@ -152,6 +157,8 @@ export default function ContactForm() {
           </label>
           <Textarea
             id="message"
+            aria-invalid={Boolean(errors.message)}
+            aria-describedby={errors.message ? 'message-error' : undefined}
             rows={6}
             value={formData.message}
             onChange={(e) => handleInputChange('message', e.target.value)}
@@ -160,12 +167,13 @@ export default function ContactForm() {
             disabled={isSubmitting}
           />
           {errors.message && (
-            <p className="text-sm text-red-600 dark:text-red-400">{errors.message}</p>
+            <p id="message-error" role="alert" className="text-sm text-red-600 dark:text-red-400">{errors.message}</p>
           )}
         </div>
 
         {submitStatus !== 'idle' && (
           <div
+            role={submitStatus === 'error' ? 'alert' : 'status'}
             className={`rounded-md p-4 ${
               submitStatus === 'success'
                 ? 'border border-green-200 bg-green-50 text-green-800 dark:border-green-800 dark:bg-green-900/20 dark:text-green-400'

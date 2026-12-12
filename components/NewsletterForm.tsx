@@ -106,7 +106,7 @@ export default function NewsletterForm({
 
   return (
     <div
-      className={cn('w-full rounded-xl border p-6', compact ? 'max-w-lg' : 'max-w-2xl', className)}
+      className={cn('hb-form w-full', compact ? 'max-w-lg' : 'max-w-2xl', className)}
     >
       {(resolvedTitle || resolvedDescription) && (
         <div className={cn('space-y-1', headerClassName)}>
@@ -143,10 +143,14 @@ export default function NewsletterForm({
           type="email"
           autoComplete="email"
           value={email}
-          onChange={(event) => setEmail(event.target.value)}
+          onChange={(event) => {
+            setEmail(event.target.value)
+            setState('idle')
+          }}
           placeholder="you@example.com"
           disabled={state === 'submitting'}
-          aria-invalid={state === 'error'}
+          aria-invalid={state === 'error' && !isValidEmail(email.trim())}
+          aria-describedby={state !== 'idle' ? `${inputId}-status` : undefined}
           className={inputClassName}
         />
         <Button
@@ -162,6 +166,8 @@ export default function NewsletterForm({
 
       {state !== 'idle' && (
         <p
+          id={`${inputId}-status`}
+          role={state === 'error' ? 'alert' : 'status'}
           className={cn(
             'mt-3 text-sm',
             state === 'success'
